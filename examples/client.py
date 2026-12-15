@@ -16,6 +16,9 @@ if __name__=='__main__':
 
     QueueManager.connect_global((args.address, args.port), args.authkey)
 
-    while True:
-        QueueManager.get_global_queue().put(('xyz', random.randint(-30,20)))
-        sleep(0.1)
+    try:
+        while True:
+            QueueManager.get_global_queue().put(('xyz', random.randint(-30,20)))
+            sleep(0.1)
+    except (EOFError, ConnectionError):
+        print('Server closed.')

@@ -24,4 +24,4 @@ if __name__ == '__main__':
     bh.start()
 
     bh.join()
-    manager.join()
+    manager.shutdown()

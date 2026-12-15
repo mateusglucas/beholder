@@ -1,5 +1,6 @@
 from queue import Queue
 from multiprocessing import Process, Event
+from time import sleep
 import pyqtgraph as pg
 from pyqtgraph.Qt import QtWidgets
 
@@ -38,7 +39,7 @@ class Beholder:
         curves = {}
         refresh = {}
 
-        while not exit_event.is_set():
+        while not exit_event.is_set() and win.isVisible():
             while not exit_event.is_set() and not queue.empty():
                 key, value = queue.get()
 
@@ -54,7 +55,9 @@ class Beholder:
                     continue
 
                 curves[key].setData(data[key])
+                refresh[key] = False
 
             app.processEvents()
+            sleep(0.01)
 
         app.quit()
